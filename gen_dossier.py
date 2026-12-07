@@ -149,7 +149,7 @@ HTML = """<div class="carpeta">
     <table>
       <tr><td class="k">Agente secreto</td><td class="v">Julien Garcia</td></tr>
       <tr><td class="k">Objetivos</td><td class="v">5 pa&iacute;ses</td></tr>
-      <tr><td class="k">Alcance</td><td class="v">5 candados</td></tr>
+      <tr><td class="k">Alcance</td><td class="v" id="alcanceVal">5 candados</td></tr>
       <tr><td class="k">Estado</td><td class="v rojo">Sin resolver</td></tr>
     </table>
 

@@ -170,7 +170,7 @@ button:active{transform:scale(.99)}
     <table>
       <tr><td class="k">Agente secreto</td><td class="v">Julien Garcia</td></tr>
       <tr><td class="k">Objetivos</td><td class="v">5 pa&iacute;ses</td></tr>
-      <tr><td class="k">Alcance</td><td class="v">5 candados</td></tr>
+      <tr><td class="k">Alcance</td><td class="v" id="alcanceVal">5 candados</td></tr>
       <tr><td class="k">Estado</td><td class="v rojo">Sin resolver</td></tr>
     </table>
 
@@ -252,11 +252,6 @@ var RETOS = [
     p:'Cinco letras. Suena a algo que explota.',
     r:['bomba'] },
 
-  { t:'La distancia', d:'Los kilómetros',
-    q:'Entre tu tierra y la mía había una cifra exacta. ¿Cuántos kilómetros nos separaban?',
-    p:'Más de nueve mil. Menos de nueve mil doscientos.',
-    r:['9160','9.160','9,160','9 160'] },
-
   { t:'El día uno', d:'La fecha',
     q:'¿Qué día empezó esta historia? Dime el día y el mes.',
     p:'Un martes de mayo de 2025.',
@@ -322,7 +317,9 @@ function probar(){
   if(ok){
     estado[actual]=true;
     try{ localStorage.setItem(LS,JSON.stringify(estado)); }catch(e){}
-    cierra(); pintaLista();
+    cierra(); var _alc=document.getElementById('alcanceVal');
+if(_alc) _alc.textContent=RETOS.length+' candados';
+pintaLista();
   }else{
     fallos++;
     var e=document.getElementById('err');
