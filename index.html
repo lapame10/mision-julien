@@ -189,7 +189,7 @@ button:active{transform:scale(.99)}
   <div class="sello"><i></i> Expediente clasificado</div>
   <h1>MISIÓN</h1>
   <div class="sub">Destinatario: <b style="color:#cdebd7">Julien Garcia</b><br>
-    Cinco candados. Cinco preguntas.<br>Al final, lo que quiero decirte.</div>
+    <span id="subCand">Cinco candados. Cinco preguntas.</span><br>Al final, lo que quiero decirte.</div>
   <div id="lista"></div>
   <div id="prog" style="margin-top:20px;font-size:9.5px;letter-spacing:.2em;color:#2f5c40;
     text-align:center;text-transform:uppercase"></div>
@@ -317,7 +317,12 @@ function probar(){
   if(ok){
     estado[actual]=true;
     try{ localStorage.setItem(LS,JSON.stringify(estado)); }catch(e){}
-    cierra(); var _alc=document.getElementById('alcanceVal');
+    cierra(); var _sub=document.getElementById('subCand');
+if(_sub){ var n=RETOS.length;
+  var w=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho'][n]||n;
+  var W=w.charAt(0).toUpperCase()+w.slice(1);
+  _sub.textContent=W+' candados. '+W+' preguntas.'; }
+var _alc=document.getElementById('alcanceVal');
 if(_alc) _alc.textContent=RETOS.length+' candados';
 pintaLista();
   }else{
